@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AskAI - Smart AI Search</title>
+</head>
+<body style="text-align:center; font-family:sans-serif;">
+
+<h1>AskAI 🔍</h1>
+<p>Ask anything, get instant AI answers</p>
+
+<input type="text" id="question" placeholder="Ask anything..." style="width:300px; padding:10px;">
+<br><br>
+<button onclick="askAI()" style="padding:10px 20px;">Search</button>
+
+<p id="answer" style="margin-top:20px;"></p>
+
+<script>
+async function askAI() {
+  let q = document.getElementById("question").value;
+
+  let res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer YOUR_API_KEY"
+    },
+    body: JSON.stringify({
+      model: "gpt-4o-mini",
+      messages: [{role: "user", content: q}]
+    })
+  });
+
+  let data = await res.json();
+  document.getElementById("answer").innerText =
+    data.choices[0].message.content;
+}
+</script>
+
+</body>
+</html>
